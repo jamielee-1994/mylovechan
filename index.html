@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💊 건강 비타민 노트</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9e7e; --sage-light: #c8deca; --sage-dark: #4a7050;
+    --cream: #faf8f3; --warm: #f5f0e8; --text: #2d2d2d; --muted: #888;
+    --border: #ddd8ce; --card-bg: #ffffff; --accent: #e8a87c; --accent-light: #fdeee3;
+    --iherb: #6aab3c; --iherb-light: #eaf5e2; --coupang: #e2372b; --coupang-light: #fdecea;
+    --morning-light: #fff8e1; --lunch-light: #e8f5e9; --evening-light: #e8eaf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; padding: 0 0 60px; }
+
+  header { background: var(--sage); color: #fff; padding: 48px 24px 36px; text-align: center; position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; bottom: -30px; left: 0; right: 0; height: 60px; background: var(--cream); border-radius: 50% 50% 0 0; }
+  header .emoji-row { font-size: 32px; margin-bottom: 12px; letter-spacing: 6px; }
+  header h1 { font-family: 'Gowun Dodum', serif; font-size: 28px; font-weight: 400; margin-bottom: 6px; }
+  header p { font-size: 13px; opacity: 0.85; font-weight: 300; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 0; }
+
+  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .section-title span { font-size: 13px; font-weight: 500; color: var(--sage-dark); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .love-note { background: linear-gradient(135deg, #fef9f0 0%, #fdeee3 100%); border: 1px solid #f5d8c0; border-radius: 16px; padding: 20px 24px; margin-bottom: 32px; display: flex; align-items: flex-start; gap: 14px; }
+  .love-note .note-icon { font-size: 24px; flex-shrink: 0; }
+  .love-note .note-text { font-size: 13px; color: #7a5c3a; line-height: 1.7; }
+
+  .schedule-wrap { margin-bottom: 32px; }
+  .schedule-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .schedule-card { border-radius: 14px; padding: 16px 14px; border: 1.5px solid transparent; transition: box-shadow 0.2s; }
+  .schedule-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+  .schedule-card.morning { background: var(--morning-light); border-color: #ffe082; }
+  .schedule-card.lunch   { background: var(--lunch-light);   border-color: #a5d6a7; }
+  .schedule-card.evening { background: var(--evening-light); border-color: #9fa8da; }
+  .schedule-header { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+  .schedule-emoji { font-size: 18px; }
+  .schedule-label-wrap { flex: 1; min-width: 0; }
+  .schedule-label { font-size: 13px; font-weight: 600; }
+  .schedule-time { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+  .schedule-pills { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; }
+  .schedule-pill { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; }
+  .morning .schedule-pill { background: #fff3cd; color: #7a5500; border: 1px solid #ffe082; }
+  .lunch   .schedule-pill { background: #c8e6c9; color: #1b5e20; border: 1px solid #81c784; }
+  .evening .schedule-pill { background: #c5cae9; color: #1a237e; border: 1px solid #9fa8da; }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .vitamin-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 20px; transition: box-shadow 0.2s; animation: fadeIn 0.3s ease; }
+  .vitamin-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .card-top { display: flex; align-items: flex-start; margin-bottom: 12px; }
+  .card-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: var(--sage-light); flex-shrink: 0; }
+  .card-name { font-family: 'Gowun Dodum', serif; font-size: 17px; margin-top: 10px; margin-bottom: 3px; }
+  .card-brand { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .card-section { margin-bottom: 10px; }
+  .card-section-label { font-size: 11px; font-weight: 500; color: var(--sage-dark); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+  .card-section-text { font-size: 13px; color: #444; line-height: 1.6; white-space: pre-wrap; }
+  .card-time-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .card-time-tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; }
+  .tag-morning { background: var(--morning-light); color: #7a5500; border: 1px solid #ffe082; }
+  .tag-lunch   { background: var(--lunch-light);   color: #1b5e20; border: 1px solid #81c784; }
+  .tag-evening { background: var(--evening-light); color: #1a237e; border: 1px solid #9fa8da; }
+  .card-dosage { display: inline-flex; align-items: center; gap: 6px; background: var(--accent-light); color: #a0632e; font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 20px; margin-top: 4px; }
+  .card-links { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .link-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; border-radius: 20px; font-size: 12px; font-weight: 600; text-decoration: none; transition: opacity 0.15s, transform 0.1s; }
+  .link-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+  .link-btn-iherb { background: var(--iherb-light); color: var(--iherb); border: 1px solid #b5dcaa; }
+  .link-btn-coupang { background: var(--coupang-light); color: var(--coupang); border: 1px solid #f5b0ab; }
+
+  footer { text-align: center; padding: 40px 20px 0; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 540px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .schedule-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="emoji-row">🌿 💊 ✨</div>
+  <h1>우리 오빠 건강 비타민 노트</h1>
+  <p>매일 챙겨먹는 영양제 정보 모음</p>
+</header>
+
+<main>
+
+  <div class="love-note">
+    <div class="note-icon">💌</div>
+    <div class="note-text">2026 찬이 목표: 건강하게 내 자신 잘 지키기💪 이 비타민들 꼭 챙겨먹기💊 콜콜 잘자기😴 지영이랑 행복한 시간 많이 보내기💕</div>
+  </div>
+
+  <div class="section-title"><span>오늘의 복용 스케줄</span></div>
+  <div class="schedule-wrap">
+    <div class="schedule-grid">
+      <div class="schedule-card morning">
+        <div class="schedule-header">
+          <span class="schedule-emoji">☀️</span>
+          <div class="schedule-label-wrap">
+            <div class="schedule-label">아침</div>
+            <div class="schedule-time">아침 공복시</div>
+          </div>
+        </div>
+        <div class="schedule-pills">
+          <span class="schedule-pill">☀️ 유산균</span>
+        </div>
+      </div>
+      <div class="schedule-card lunch">
+        <div class="schedule-header">
+          <span class="schedule-emoji">🌤</span>
+          <div class="schedule-label-wrap">
+            <div class="schedule-label">점심</div>
+            <div class="schedule-time">점심 식사 후</div>
+          </div>
+        </div>
+        <div class="schedule-pills">
+          <span class="schedule-pill">🐟 오메가 3</span>
+          <span class="schedule-pill">💪 비타민 B군</span>
+          <span class="schedule-pill">🌞 비타민 D3 &amp; K2</span>
+          <span class="schedule-pill">🍋 비타민 C</span>
+          <span class="schedule-pill">💊 Liver Cleanse</span>
+        </div>
+      </div>
+      <div class="schedule-card evening">
+        <div class="schedule-header">
+          <span class="schedule-emoji">🌙</span>
+          <div class="schedule-label-wrap">
+            <div class="schedule-label">저녁</div>
+            <div class="schedule-time">자기 전</div>
+          </div>
+        </div>
+        <div class="schedule-pills">
+          <span class="schedule-pill">😴 마그네슘 글리시네이트</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title"><span>등록된 비타민</span></div>
+  <div class="cards-grid">
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">☀️</div></div>
+      <div class="card-name">유산균</div>
+      <div class="card-brand">📦 Jarrow Formulas</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-morning">☀️ 아침</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">장 튼튼, 면역 튼튼</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 아침 공복 1알</div></div>
+      <div class="card-links">
+        <a href="https://kr.iherb.com/pr/jarrow-formulas-jarro-dophilus-eps-120-veggie-caps-5-billion-cfu-per-capsule/7006" target="_blank" rel="noopener" class="link-btn link-btn-iherb">🌿 아이허브</a>
+      </div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">🐟</div></div>
+      <div class="card-name">오메가 3</div>
+      <div class="card-brand">📦 California Gold Nutrition</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-lunch">🌤 점심</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">심혈관, 뇌, 눈 튼튼</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 점심 식후 1알</div></div>
+      <div class="card-links">
+        <a href="https://kr.iherb.com/pr/california-gold-nutrition-omega-800-ultra-concentrated-omega-3-fish-oil-kd-pur-triglyceride-form-90-fish-gelatin-softgels-1-000-mg-per-softgel/85180" target="_blank" rel="noopener" class="link-btn link-btn-iherb">🌿 아이허브</a>
+      </div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">💪</div></div>
+      <div class="card-name">비타민 B군</div>
+      <div class="card-brand">📦 Thorne</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-lunch">🌤 점심</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">피로 개선, 피부 모발 튼튼</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 점심 식후 1알</div></div>
+      <div class="card-links">
+        <a href="https://kr.iherb.com/pr/thorne-basic-b-complex-60-capsules/18791" target="_blank" rel="noopener" class="link-btn link-btn-iherb">🌿 아이허브</a>
+      </div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">🌞</div></div>
+      <div class="card-name">비타민 D3 &amp; K2</div>
+      <div class="card-brand">📦 NOW Foods</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-lunch">🌤 점심</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">뼈 튼튼
+건강검진에서 부족하다고 나오면 2000IU로 올려서 복용하기
+용량 높으면 (4000IU 이상) 수면 방해 있으니 참고하기</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 점심 식후 1알</div></div>
+      <div class="card-links">
+        <a href="https://kr.iherb.com/pr/now-foods-vitamin-d3-k2-120-capsules/10056" target="_blank" rel="noopener" class="link-btn link-btn-iherb">🌿 아이허브</a>
+      </div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">🍋</div></div>
+      <div class="card-name">비타민 C</div>
+      <div class="card-brand">📦 고려은단</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-lunch">🌤 점심</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">항산화 작용
+면역력 강화
+피부 콜라겐 합성에 도움</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 점심 식후 1알</div></div>
+      <div class="card-links">
+        <a href="https://www.coupang.com/vp/products/9334963084?itemId=14903261055&vendorItemId=82310832054&q=%EA%B3%A0%EB%A0%A4%EC%9D%80%EB%8B%A8%EB%B9%84%ED%83%80%EB%AF%BCC-1000&searchId=ebbcab4819193300&sourceType=search&itemsCount=60&searchRank=2&rank=2&traceId=mpqeuixw" target="_blank" rel="noopener" class="link-btn link-btn-coupang">🛒 쿠팡</a>
+      </div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">💊</div></div>
+      <div class="card-name">Liver Cleanse</div>
+      <div class="card-brand">📦 Thorne</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-lunch">🌤 점심</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">간 회복, 소화 개선, 항산화
+이건 이번에 한번만 supplement로 먹기</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 점심 식후 1알</div></div>
+    </div>
+
+    <div class="vitamin-card">
+      <div class="card-top"><div class="card-icon">😴</div></div>
+      <div class="card-name">마그네슘 글리시네이트</div>
+      <div class="card-brand">📦 Thorne</div>
+      <div class="card-time-tags"><span class="card-time-tag tag-evening">🌙 저녁</span></div>
+      <div class="card-section"><div class="card-section-label">Note</div><div class="card-section-text">수면 도움, 근육 회복</div></div>
+      <div class="card-section"><div class="card-section-label">복용법</div><div class="card-dosage">⏰ 자기전 1~2알</div></div>
+      <div class="card-links">
+        <a href="https://kr.iherb.com/pr/thorne-magnesium-citramate-90-capsules-135-mg-per-capsule/18627" target="_blank" rel="noopener" class="link-btn link-btn-iherb">🌿 아이허브</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>💚 지영이가 병찬이를 위해 만든 비타민 노트 🌿</p>
+</footer>
+
+</body>
+</html>
